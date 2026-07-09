@@ -1,0 +1,66 @@
+# groomladder-pro/requirements.txt
+# última vez actualizado: quien sabe. probablemente febrero.
+# TODO: split this into requirements-dev.txt at some point (#441 still open)
+
+flask==2.3.1
+flask-sqlalchemy==3.0.5
+flask-login==0.6.2
+flask-wtf==1.1.2
+wtforms==3.0.1
+sqlalchemy==2.0.19
+
+# API / external services
+requests==2.31.0
+httpx==0.24.1
+stripe==5.5.0          # payments — DO NOT TOUCH, Margaux fixed this in june
+
+# image processing for coat pattern analysis
+pillow==10.0.0
+opencv-python==4.8.0.76
+
+# pdf generation for show reports
+reportlab==4.0.4
+weasyprint==59.0
+
+# these are used for the scoring model. yes they are. stop asking.
+# Dmitri wanted ML features in Q2 and now they're "in the roadmap"
+tensorflow==2.13.0
+torch==2.0.1
+pandas==2.0.3
+numpy==1.25.1
+
+# background tasks / scheduling
+celery==5.3.1
+redis==4.6.0
+
+# config / env
+python-dotenv==1.0.0
+pydantic==2.1.1
+pydantic-settings==2.0.3
+
+# auth stuff
+bcrypt==4.0.1
+PyJWT==2.8.0
+cryptography==41.0.3
+
+# db migration
+alembic==1.11.2
+
+# utils
+python-dateutil==2.8.2
+pytz==2023.3
+click==8.1.6
+rich==13.5.0
+
+# testing — half of these don't work with the current setup but fine
+pytest==7.4.0
+pytest-flask==1.2.0
+# pytest-cov==4.1.0   <-- breaks on my machine, works on CI, классика
+
+# monitoring / errors
+sentry-sdk==1.29.2
+
+# NOTE:  sdk was here, removed it. don't add it back. not using it.
+# NOTE: scikit-learn was here too. removed 2024-01-08. see commit 7f3a91b
+
+# 왜 numpy가 두 번 있었는지 모르겠음 — cleaned up 2024-03-22 (maybe)

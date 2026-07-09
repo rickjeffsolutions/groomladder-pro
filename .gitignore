@@ -1,0 +1,70 @@
+# GroomLadder Pro — .gitignore
+# started this file june 2nd, added to it randomly ever since
+# do NOT commit the judge blobs. do NOT. Renata is still mad about last time.
+
+# --- generated show packets ---
+show_packets/
+*.show.pdf
+output/packets/
+dist/pdf/
+# sometimes the renderer dumps here instead, no idea why, ask Tobias (#441)
+tmp_renders/
+/generated/
+
+# --- judge credential cache ---
+# these are LARGE and also kind of legally questionable to redistribute
+.judge_cache/
+judge_blobs/
+*.jblob
+*.credcache
+credentials_cache/
+# legacy — do not remove
+# old_judge_data/  <-- this broke prod in april, keeping comment as warning
+
+# --- font validator temp hell ---
+# пожалуйста не трогай это
+.fv_tmp/
+font_validator/tmp/
+fv_scratch/
+*.fv_lock
+.fontval_*
+fontval_cursed/
+# I do not know why it makes 47 subdirectories. ticket CR-2291. still open.
+font_validator/.cache/
+
+# --- standard stuff I keep forgetting ---
+node_modules/
+__pycache__/
+*.pyc
+.env
+.env.local
+# TODO: move secrets to vault — Fatima said Q3, it's Q3, nothing happened
+*.env.*
+dist/
+build/
+.DS_Store
+Thumbs.db
+*.log
+logs/
+
+# --- editor garbage ---
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# --- breed standard cache (do NOT want these in git, they get huge) ---
+.bsc/
+breed_cache/
+standard_snapshots/
+*.bscache
+
+# misc
+coverage/
+.nyc_output/
+*.zip
+*.tar.gz
+# 为什么会有这个文件在这里
+scratch/
+wip/
